@@ -73,7 +73,18 @@ const services = [
   {
     icon: CheckCircle2,
     title: "Installation",
-    description: "Professional installation by experts",
+    description: (
+      <>
+        Professional installation by experts, with specialist{" "}
+        <a
+          href="https://uaemarblefixing.com/"
+          className="font-medium text-foreground underline underline-offset-2 hover:text-accent"
+        >
+          marble fixing
+        </a>{" "}
+        for UAE projects where the stone type, slab dimensions, substrate, alignment, and fixing method all matter.
+      </>
+    ),
   },
 ];
 

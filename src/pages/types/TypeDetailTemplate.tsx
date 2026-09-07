@@ -69,6 +69,10 @@ type TypeDetailTemplateProps = {
   fallbackTitle?: string;
   fallbackDescription?: string;
   fallbackImage?: string;
+  featureBacklink?: {
+    href: string;
+    anchor: string;
+  };
 };
 
 function resolveImage(url?: string | null, fallback = "/placeholder.svg") {
@@ -105,6 +109,7 @@ export default function TypeDetailTemplate({
   fallbackTitle = "Beige Marble",
   fallbackDescription = "Premium beige marble for luxury residential and commercial applications.",
   fallbackImage = "/placeholder.svg",
+  featureBacklink,
 }: TypeDetailTemplateProps) {
   const params = useParams();
   const { i18n } = useTranslation();
@@ -209,7 +214,20 @@ export default function TypeDetailTemplate({
     "Available in multiple finishes depending on stock and project requirements.",
     "Can be used for flooring, wall cladding, countertops, vanities, and custom fabrication.",
     "Natural stone variation makes every slab unique.",
-    "Professional supply, fabrication, delivery, and installation available across UAE.",
+    featureBacklink ? (
+      <>
+        Professional supply, fabrication, delivery, and{" "}
+        <a
+          href={featureBacklink.href}
+          className="font-medium text-foreground underline underline-offset-2 hover:text-accent"
+        >
+          {featureBacklink.anchor}
+        </a>{" "}
+        are available across the UAE.
+      </>
+    ) : (
+      "Professional supply, fabrication, delivery, and installation available across UAE."
+    ),
   ];
 
   const applicationList = [
@@ -324,8 +342,8 @@ export default function TypeDetailTemplate({
               </h2>
 
               <div className="space-y-4">
-                {featureList.map((feature) => (
-                  <div key={feature} className="flex items-start gap-3">
+                {featureList.map((feature, index) => (
+                  <div key={index} className="flex items-start gap-3">
                     <Check className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
                     <span className="text-lg">{feature}</span>
                   </div>

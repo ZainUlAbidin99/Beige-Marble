@@ -8,6 +8,10 @@ export default function OmaniBeige() {
       fallbackTitle="Omani Beige Marble"
       fallbackDescription="Sourced from the finest quarries in Oman, Omani Beige Marble features warm beige tones with subtle cream veining, creating an elegant and timeless aesthetic."
       fallbackImage={omaniBeige}
+      featureBacklink={{
+        href: "https://uaemarblefixing.com/",
+        anchor: "professional marble installation",
+      }}
     />
   );
 }
